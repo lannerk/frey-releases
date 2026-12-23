@@ -4,9 +4,10 @@
 #   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/lannerk/frey-releases/main/uninstall.ps1))) -Purge
 #
 # Removes frey.exe and the files installed with it, the PATH entry the installer (or frey's /settings)
-# added - only that one, and only when it added it - and %USERPROFILE%\.frey\updates (the old versions
-# `frey update` kept). %USERPROFILE%\.frey itself - API keys, sessions, configuration - stays unless you
-# say so: it asks once, and -Purge (or $env:FREY_PURGE = "1") deletes it without asking. `frey uninstall`
+# added - only that one, and only when it added it - %USERPROFILE%\.frey\updates (the old versions
+# `frey update` kept) and %USERPROFILE%\.frey\tools\im-bridge (the IM bridge the installer put there,
+# T-0203). %USERPROFILE%\.frey itself - API keys, sessions, configuration - stays unless you say so:
+# it asks once, and -Purge (or $env:FREY_PURGE = "1") deletes it without asking. `frey uninstall`
 # does the same without the network.
 #
 #   $env:FREY_INSTALL_DIR = "D:\tools"   where frey was installed, when not the default and not on PATH
@@ -88,6 +89,20 @@ function Uninstall-Frey([bool]$Purge) {
     }
     Get-ChildItem -LiteralPath $dir -Filter 'frey.old.*.exe' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
+    # T-0208: the llama.cpp builds `frey services runtime install` put beside frey.exe, then the
+    # runtime folder when nothing else is left in it.
+    $runtimes = Join-Path $dir 'runtime'
+    foreach ($name in @('llama.cpp')) {
+        $folder = Join-Path $runtimes $name
+        if (Test-Path -LiteralPath $folder) {
+            Remove-Item -Recurse -Force -LiteralPath $folder
+            Write-Host "Removed $folder"
+        }
+    }
+    if ((Test-Path -LiteralPath $runtimes) -and -not (Get-ChildItem -LiteralPath $runtimes -Force)) {
+        Remove-Item -LiteralPath $runtimes -Force
+    }
+
     $marker = Join-Path $dir '.frey-path-added'
     if (Test-Path -LiteralPath $marker) {
         $added = ([string](Get-Content -LiteralPath $marker -Encoding UTF8 | Select-Object -First 1)).TrimStart([char]0xFEFF).Trim()
@@ -108,6 +123,11 @@ function Uninstall-Frey([bool]$Purge) {
     if (Test-Path -LiteralPath $updates) {
         Remove-Item -Recurse -Force -LiteralPath $updates
         Write-Host "Removed $updates"
+    }
+    $bridge = Join-Path $data 'tools\im-bridge'
+    if (Test-Path -LiteralPath $bridge) {
+        Remove-Item -Recurse -Force -LiteralPath $bridge
+        Write-Host "Removed $bridge"
     }
     if (Test-Path -LiteralPath $data) {
         if (-not $Purge -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {

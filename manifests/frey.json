@@ -1,20 +1,35 @@
 {
   "schema": 1,
   "product": "frey",
-  "version": "0.9.3",
-  "released": "2026-11-16",
-  "notes_url": "https://github.com/lannerk/frey-releases/releases/tag/v0.9.3",
+  "version": "1.0.0",
+  "version_full": "1.0.0.20261223",
+  "released": "2026-12-23",
+  "notes_url": "https://github.com/lannerk/frey-releases/releases/tag/v1.0.0",
   "notes": [
-    "新增：AI 可以上网查资料、看截图；DeepSeek 用户不用另配搜索",
-    "新增：耗时命令放后台跑；大任务可分给几个助手同时做",
-    "新增：一键撤销这一轮的改动；拿不准时会出选择题问你",
-    "新增：记下每次对话做了什么、花了多少、实际是哪个模型回答的",
-    "新增：定时任务自动做事；记得你交代过的事，能按任务选模型",
-    "新增：一键装连接器，能指挥本机其他 AI 应用；可用 ChatGPT 套餐登录（试用）",
-    "改进：Windows 上每轮快了约三分之二；思考默认折叠，长对话不丢要求",
-    "修复：修复了一个安全问题、长文件写到一半被截断等若干问题"
+    "新增：本地模型目录：搜索、推荐，一步装好就能对话、看图、识字、朗读",
+    "新增：可以在飞书里给 Frey 派活、批准操作了",
+    "新增：外部智能体支持 Antigravity，编辑器里可以直接登录 Frey",
+    "新增：任务清单成了任务树，标「已验证」要有检查依据",
+    "改进：本地模型按显卡挑运行库，国内网络可设下载镜像",
+    "改进：采样参数可按服务和模型分别设置，压缩对话能随时按 Esc 停",
+    "改进：市场推荐新增 Ponytail、mattpocock、Blender、Forma",
+    "修复：Windows 长命令不再只跑一半，修复两个安全问题与多处小问题"
   ],
   "changelog": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-23",
+      "notes": [
+        "新增：本地模型目录：搜索、推荐，一步装好就能对话、看图、识字、朗读",
+        "新增：可以在飞书里给 Frey 派活、批准操作了",
+        "新增：外部智能体支持 Antigravity，编辑器里可以直接登录 Frey",
+        "新增：任务清单成了任务树，标「已验证」要有检查依据",
+        "改进：本地模型按显卡挑运行库，国内网络可设下载镜像",
+        "改进：采样参数可按服务和模型分别设置，压缩对话能随时按 Esc 停",
+        "改进：市场推荐新增 Ponytail、mattpocock、Blender、Forma",
+        "修复：Windows 长命令不再只跑一半，修复两个安全问题与多处小问题"
+      ]
+    },
     {
       "version": "0.9.3",
       "released": "2026-11-16",
@@ -64,34 +79,34 @@
   },
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/lannerk/frey-releases/releases/download/v0.9.3/frey-0.9.3-windows-x86_64.zip",
-      "sha256": "059723ef163df47d22e8ab418504cfd3b6bb7aec4c83efad0f37828cc1f936b8",
-      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV2w6IHO30OnizlZcx8N6slTU01RKADfkWCxcRJzyN/jJTJ3XuEOLUov6XMyAbi+pGuZ6xM27AkuaMIgMz7PGT9gc=\ntrusted comment: frey 0.9.3 frey-0.9.3-windows-x86_64.zip\npU4Qd6zeklkFRllfUotoTBfsQDbV1pM09Sdh0U+K7OEeMufmdGuJi76VCsHO8mF2TV+XmsesLkwUjItFNT0eDA==\n",
-      "size": 17474288
+      "url": "https://github.com/lannerk/frey-releases/releases/download/v1.0.0/frey-1.0.0-windows-x86_64.zip",
+      "sha256": "0bfd2810d5666a8dec11378e8ed63a3e0e941ee55cc8ec17dd08371819712bad",
+      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV21n65dn+pI5x6ixt8c6QnRWsC42yPMOKdE8vA+Xx4yCHBZG0EwOwUSo4Cs8+e4hK4SgGqUx1sER/arfJE8LnWgs=\ntrusted comment: frey 1.0.0 frey-1.0.0-windows-x86_64.zip\nltgD3v1Gm4mozl4rwooEKu857v6dNTIP6gApiAN5eiDuDJ0BF1YzRbWz/2DlQhygu5lj+KCOgX5dW1/RQCprAw==\n",
+      "size": 20476945
     },
     "linux-x86_64": {
-      "url": "https://github.com/lannerk/frey-releases/releases/download/v0.9.3/frey-0.9.3-linux-x86_64.tar.gz",
-      "sha256": "091fa978baf0b41863dd9708c8d1086f84a1740f639f906f6940fb8c107fde57",
-      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV2zVBXQRtVllJ9uT2JxeAtAtu0N0uheRX4fzz/Ab7i18ymeXCZPE/T/vUWAr+kNUZC91cJTIjUCy+yQeYtis3nww=\ntrusted comment: frey 0.9.3 frey-0.9.3-linux-x86_64.tar.gz\nM9zb1WRPVXvkAJbyoBtIgivMiaJfL8IAEyFmqN2kdmGV33r17kuYMnC/1PXXOgys+0skLBzIWJ5WsFjQLDmrCQ==\n",
-      "size": 17361911
+      "url": "https://github.com/lannerk/frey-releases/releases/download/v1.0.0/frey-1.0.0-linux-x86_64.tar.gz",
+      "sha256": "3a147f211284ec5429fb5b3cdfbb19c40741669893ee58ffa7bdd61c28c51956",
+      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV20KmpfL5EyhdzDeXqCsPFOjbdC0nfmE0IxQUHK9gxJ4EenUX0QGuy+lEfdsjumbgEKZoIdBddauHW+hr7L8FFA4=\ntrusted comment: frey 1.0.0 frey-1.0.0-linux-x86_64.tar.gz\nRXixWdOC72/ayxRTGLj+/6Fu3u20AobWSGVNGNCIHs7/TEkCCxdYatL+2gfrg8sMDrLcFqb6+iNGh7gn9vAyBA==\n",
+      "size": 20174072
     },
     "linux-aarch64": {
-      "url": "https://github.com/lannerk/frey-releases/releases/download/v0.9.3/frey-0.9.3-linux-aarch64.tar.gz",
-      "sha256": "b0a825378ed78bf5061ba8ef17699c5b9aadc0b32f05c97d401ba45655990c0d",
-      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV23VdUJ79E13A/mFelAi8kfRjyxZ4/S5b+mlKFuanj0+y6wPw/PiYlNAXC3pTIfezLk+YuNTniiIznsuscJtM1wI=\ntrusted comment: frey 0.9.3 frey-0.9.3-linux-aarch64.tar.gz\n26uToDrfmFrGYm32v9BscRaYHbna9J467eVdCTTa/+EIXBxPHkdtYxgRmQgtXiZlaNd7X1VFv9fSqKWDFT4JBQ==\n",
-      "size": 16075638
+      "url": "https://github.com/lannerk/frey-releases/releases/download/v1.0.0/frey-1.0.0-linux-aarch64.tar.gz",
+      "sha256": "ba4965d97c127aad031eb7e5fab3bb929169716ef8c155281178678eb2e02e09",
+      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV2+ASM4h4DQ+ugfbiM/TVQnLU1/RZ5peR0GV3Voa8xe2rTtSJSIMYbCKyj6poKzaFCEptcqp9Mk/rMGUBqAAatQ0=\ntrusted comment: frey 1.0.0 frey-1.0.0-linux-aarch64.tar.gz\nNy07BAmn9oHkVmSAlvPVgTfL88l9ERD+liJX8UWpnEHZ0eR+fyc6JNGhELSG+aGwjkFr9Fg5CxSSsYGpqNRKAQ==\n",
+      "size": 18678783
     },
     "macos-aarch64": {
-      "url": "https://github.com/lannerk/frey-releases/releases/download/v0.9.3/frey-0.9.3-macos-aarch64.tar.gz",
-      "sha256": "562edb2b880c98d8ae7f24d4bccd95e52a38f11fdbaa478c2c7c7aee78ba9ddc",
-      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV2+6f+KvOB/AbkOTUFyfzAZigON0IC9xkq3jRjCG5ElZZASrtjwXMphZTLOLOhgimMwvjPUHKuG6xQ2FrbYKarg0=\ntrusted comment: frey 0.9.3 frey-0.9.3-macos-aarch64.tar.gz\nfXb6i/u2eqENETJBCXMHZW/fNAczC+V/iJXnaX7ybE8/fZ2UyBm5OQkKnQAfYMR1pt8SjsTgz1djXasIgl2ZCA==\n",
-      "size": 14843060
+      "url": "https://github.com/lannerk/frey-releases/releases/download/v1.0.0/frey-1.0.0-macos-aarch64.tar.gz",
+      "sha256": "4784f318bd7a2e7f7cf11adc7c8b8eac780e720a1720b0dbba22df09bc260596",
+      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV25r8bvz7MFjSzVF1ujyLpDE2KW0Nr5+XhwT2s3fkADNuOA+9/8BlJA7fmbQl/a2GFBRS1JnCv0lRggwrpqu/hgA=\ntrusted comment: frey 1.0.0 frey-1.0.0-macos-aarch64.tar.gz\nTsegdaEVp+nQGUlmqc2zLn416pKuNUctq/R8ne0Ib54UUAWDdOx2z8jcOh0PBxwDueGF9PRC2YmR0pTO/BNiAw==\n",
+      "size": 17434036
     },
     "macos-x86_64": {
-      "url": "https://github.com/lannerk/frey-releases/releases/download/v0.9.3/frey-0.9.3-macos-x86_64.tar.gz",
-      "sha256": "2c66112dfcce95b1590178984822e61f0964615f86aa8dfa49b23843fe41526f",
-      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV241eqQy4piZaZOZ4qgtrqwGrUnFDd4lvQqPKv4Iv1JG30fhVecu8v+HRrNGornbB161p+IbzHKylv46NYApZWAg=\ntrusted comment: frey 0.9.3 frey-0.9.3-macos-x86_64.tar.gz\nOJ6ZOEnahHeU70hxcA+SmTwdt6vGu5Y/7+/foJ9uo1ymRZH4WyJiIJemNMuqIrjOxUC8m6ZYXU6SdFEu8ZF0CQ==\n",
-      "size": 16195732
+      "url": "https://github.com/lannerk/frey-releases/releases/download/v1.0.0/frey-1.0.0-macos-x86_64.tar.gz",
+      "sha256": "09669882156515c841d1a284eb0edbc9ad6c761f2b5f285729a20f74ad4e7100",
+      "minisig": "untrusted comment: signature from minisign secret key\nRUQ2XW3PfirV26oXs6ucTvIhSE1QZnv1EMc3CTiIfshiBHx+aqtz+i9JMWfK1xPOxgr5lK5xmnFY0YNcDmwATmyN3WegGT/5vQw=\ntrusted comment: frey 1.0.0 frey-1.0.0-macos-x86_64.tar.gz\n1oe8VgIA/AV+LacMh9Gedzfn4RnNSdF6r9ihUbUz/YH/ja6N+rEekAAmh95CAHalmCQRu6hjl0Pl5sOzVACQAw==\n",
+      "size": 18993762
     }
   }
 }

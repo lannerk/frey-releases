@@ -4,7 +4,8 @@
 #
 # Reads manifests/frey.json, downloads the Windows package, checks its SHA-256 (and its minisign signature
 # when minisign is installed), puts frey.exe in %LOCALAPPDATA%\Programs\Frey and adds that folder to YOUR
-# PATH (HKCU: no administrator; the value keeps its %VARIABLES% and its type), for new windows and this one.
+# PATH (HKCU: no administrator; the value keeps its %VARIABLES% and its type), for new windows and this one;
+# the IM bridge in the package goes to %USERPROFILE%\.frey\tools\im-bridge (T-0203).
 # Running it again upgrades (a frey.exe running now is moved aside, not overwritten). Nothing changes on
 # the machine until the download checks out.
 #
@@ -168,11 +169,21 @@ function Install-Frey {
             if (Test-Path -LiteralPath $old) { $old = Join-Path $dir ('frey.old.' + [guid]::NewGuid().ToString('N') + '.exe') }
             Move-Item -LiteralPath $exe -Destination $old
         }
-        Get-ChildItem -LiteralPath $unpacked | Copy-Item -Destination $dir -Force
+        Get-ChildItem -LiteralPath $unpacked | Where-Object { $_.Name -ne 'im-bridge' } | Copy-Item -Destination $dir -Force
         $version = (& $exe --version | Select-Object -First 1) -as [string]
         if ($version -notlike 'frey *') { throw "$exe does not start: $version" }
         Write-Host "Installed $version"
         Write-Host "  -> $exe"
+        # T-0203 (AD185): the IM bridge (im-bridge\) goes to Frey's tools folder, replacing the one there.
+        $bridge = Join-Path $unpacked 'im-bridge'
+        if (Test-Path -LiteralPath $bridge) {
+            $tools = Join-Path $env:USERPROFILE '.frey\tools'
+            $to = Join-Path $tools 'im-bridge'
+            New-Item -ItemType Directory -Force -Path $tools | Out-Null
+            if (Test-Path -LiteralPath $to) { Remove-Item -Recurse -Force -LiteralPath $to }
+            Copy-Item -LiteralPath $bridge -Destination $to -Recurse
+            Write-Host "  -> $to (the IM bridge: frey-im.cmd)"
+        }
 
         $path = Update-FreyUserPath 'add' $dir
         if ($path -eq 'added') {

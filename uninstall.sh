@@ -5,7 +5,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/lannerk/frey-releases/main/uninstall.sh | sh -s -- --purge
 #
 # Removes `frey`, the PATH line the installer added (only lines marked "# added by frey installer") and
-# ~/.frey/updates/ (the old versions `frey update` kept). ~/.frey itself - API keys, sessions,
+# ~/.frey/updates/ (the old versions `frey update` kept) and ~/.frey/tools/im-bridge/ (the IM bridge the
+# installer put there, T-0203). ~/.frey itself - API keys, sessions,
 # configuration - stays unless you say so: it asks once (from the terminal; with no terminal the answer is
 # no), and --purge deletes it without asking. `frey uninstall` does the same without the network.
 #
@@ -45,6 +46,12 @@ main() {
     say "No frey in $dir (if it is elsewhere, set FREY_INSTALL_DIR)"
   fi
   rm -f "$dir"/.frey.new.* 2> /dev/null
+  # T-0208: the llama.cpp builds `frey services runtime install` put beside frey, then the runtime
+  # folder when nothing else is left in it.
+  if [ -d "$dir/runtime/llama.cpp" ]; then
+    rm -rf "$dir/runtime/llama.cpp" && say "Removed $dir/runtime/llama.cpp"
+  fi
+  rmdir "$dir/runtime" 2> /dev/null || true
 
   for rc in "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.zshrc" "$HOME/.profile" "$HOME/.config/fish/config.fish"; do
     [ -f "$rc" ] && grep -qF "$MARK" "$rc" || continue
@@ -59,6 +66,9 @@ main() {
   data="$HOME/.frey"
   if [ -d "$data/updates" ]; then
     rm -rf "$data/updates" && say "Removed $data/updates"
+  fi
+  if [ -d "$data/tools/im-bridge" ]; then
+    rm -rf "$data/tools/im-bridge" && say "Removed $data/tools/im-bridge"
   fi
   if [ -d "$data" ]; then
     if [ -z "$purge" ] && (: < /dev/tty) 2> /dev/null; then

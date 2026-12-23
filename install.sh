@@ -6,7 +6,7 @@
 # Reads manifests/frey.json, picks this machine's package, downloads it, checks its SHA-256 (and its
 # minisign signature when minisign is installed), puts `frey` in ~/.local/bin and adds that directory to
 # your PATH if it is not there yet (one line, marked "# added by frey installer", in your shell's startup
-# file). No sudo. Running it again upgrades. Nothing on the machine changes until the download checks out.
+# file); the IM bridge in the package goes to ~/.frey/tools/im-bridge (T-0203). No sudo. Running it again upgrades. Nothing on the machine changes until the download checks out.
 #
 #   FREY_VERSION=0.9.2      this version instead of the newest
 #   FREY_INSTALL_DIR=~/bin  another directory
@@ -173,6 +173,15 @@ main() {
   esac
   say "Installed $version"
   say "  -> $dir/frey"
+  # T-0203 (AD185): the IM bridge (im-bridge/) goes to Frey's tools folder, replacing the one there.
+  if [ -d "$tmp/x/im-bridge" ]; then
+    tools="$HOME/.frey/tools"
+    mkdir -p "$tools" && rm -rf "$tools/.im-bridge.new.$$" && cp -R "$tmp/x/im-bridge" "$tools/.im-bridge.new.$$" &&
+      rm -rf "$tools/im-bridge" && mv "$tools/.im-bridge.new.$$" "$tools/im-bridge" ||
+      { rm -rf "$tools/.im-bridge.new.$$"; fail "cannot write $tools/im-bridge"; }
+    chmod 755 "$tools/im-bridge/frey-im"
+    say "  -> $tools/im-bridge (the IM bridge: frey-im)"
+  fi
 
   # PATH: nothing to do when the directory is on it already.
   case ":$PATH:" in

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/lannerk/frey-releases/main/assets/frey-logo-dark-color-256.png" alt="Frey" width="128">
+  <img src="https://raw.githubusercontent.com/lannerk/frey-releases/main/assets/app-icon-256.png" alt="Frey" width="128">
 </p>
 
 <h1 align="center">Frey</h1>
